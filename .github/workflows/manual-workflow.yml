@@ -1,0 +1,26 @@
+name: Manual Deployment Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target deployment environment'
+        required: false
+        default: 'dev'
+        type: string
+      version:
+        description: 'Application version to deploy'
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print workflow inputs
+        run: |
+          echo "Target Environment: ${{ inputs.environment }}"
+          echo "Deployment Version: ${{ inputs.version }}"
