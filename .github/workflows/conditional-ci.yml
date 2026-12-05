@@ -1,0 +1,29 @@
+name: Conditional CI Pipeline
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run build step
+        run: |
+          echo "Running build job on branch: ${{ github.ref }}"
+          echo "Build completed successfully!"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    if: startsWith(github.ref, 'refs/heads/feature/') && success()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run test step
+        run: |
+          echo "Running test job on feature branch: ${{ github.ref }}"
+          echo "All tests passed!"
